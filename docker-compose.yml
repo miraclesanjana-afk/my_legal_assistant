@@ -1,0 +1,16 @@
+services:
+  my_legal_assitant:
+    build: .
+    image: my_legal_assitant:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      AGENT_NAME: my_legal_assitant
+      DISABLE_CONTENT_LOGGING: "true"
+      ENABLE_WEB_CHECK: "false"
+      # Provide real values through host secrets or a local .env file; do not commit keys.
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+    restart: unless-stopped
