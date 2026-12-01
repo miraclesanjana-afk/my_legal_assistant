@@ -33,6 +33,7 @@ dependencies = []
 
 [project.optional-dependencies]
 server = ["fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2"]
+adk = ["google-adk==2.15.1", "google-cloud-agentplatform>=2.2"]
 dev = ["pytest>=8", "ruff>=0.4", "mypy>=1.10"]
 
 [project.scripts]

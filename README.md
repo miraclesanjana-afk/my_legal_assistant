@@ -171,12 +171,39 @@ git push -u origin main
 
 **Check `.gitignore`, no `.env`, no keys, no logs, no private case files, no `.venv`.** CI `.github/workflows/ci.yml` runs offline tests on Python 3.11/3.12. See `docs/github-push.md`.
 
+## Google ADK / Vertex AI Agent Engine
+
+A Google ADK app wraps this agent in `my_legal_assistant_adk/` (reuses the
+packaged system prompt, safety, schemas, and JSON parsing; same `LegalAnswer`
+output; read-only; no secrets).
+
+```powershell
+pip install -e ".[adk]"                 # google-adk + google-cloud-agentplatform
+gcloud auth application-default login   # or set GOOGLE_APPLICATION_CREDENTIALS (never commit keys)
+gcloud config set project YOUR_PROJECT_ID
+
+# Local:
+adk run my_legal_assistant_adk
+adk web
+
+# Deploy to Vertex AI Agent Engine (needs GCP project + ADC + Vertex AI API):
+adk deploy agent_engine my_legal_assistant_adk `
+  --project=YOUR_PROJECT_ID --region=us-central1 `
+  --display_name=my_legal_assitant `
+  --extra_packages=.   # stage my_legal_assitant
+```
+
+Gemini model default `gemini-3.5-flash`; override `ADK_MODEL`. Env:
+`GOOGLE_GENAI_USE_VERTEXAI=TRUE`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`.
+See `my_legal_assistant_adk/README.md` and `my_legal_assistant_adk/.env.example`.
+
 ## Deploy later
 
 - Container: `docker build -t my_legal_assitant .`
 - Run with env secrets; `docker compose up --build`
 - Optional FastAPI service; keep CLI-only mode if no web service needed.
 - Host on any Python/container platform later; provide `LLM_*` secrets; no keys in Git; rate-limit/auth public services; no content logging; no case storage.
+- Or Google ADK + Vertex AI Agent Engine (above).
 
 See `docs/deployment.md`.
 
