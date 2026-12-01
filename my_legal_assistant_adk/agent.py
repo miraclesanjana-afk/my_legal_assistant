@@ -66,9 +66,7 @@ def _user_text(callback_context: Context) -> str:
         return ""
     if not content or not getattr(content, "parts", None):
         return ""
-    return "\n".join(
-        part.text for part in content.parts if getattr(part, "text", None)
-    )
+    return "\n".join(part.text for part in content.parts if getattr(part, "text", None))
 
 
 def _response_text(llm_response: LlmResponse) -> str:
